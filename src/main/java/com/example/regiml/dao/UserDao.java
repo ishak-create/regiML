@@ -1,4 +1,8 @@
 package com.example.regiml.dao;
 
-public interface UserDao {
+import com.example.regiml.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserDao extends JpaRepository<User, String> {
+    boolean existsByEmail(String email);
 }
