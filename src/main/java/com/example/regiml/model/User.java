@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.Setter;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 @Entity
 @Table(name = "users")
 @AllArgsConstructor
@@ -34,12 +32,6 @@ public class User {
 
     @Embedded
     private Location location;
-
-    @OneToMany(mappedBy = "owner", cascade = CascadeType.REMOVE)
-    private List<Model> models = new ArrayList<>();
-
-    @OneToMany(mappedBy = "author", cascade = CascadeType.REMOVE)
-    private List<Evaluation> evaluations = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {

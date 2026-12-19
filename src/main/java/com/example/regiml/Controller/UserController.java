@@ -1,6 +1,7 @@
 package com.example.regiml.Controller;
 
 import com.example.regiml.dto.*;
+import com.example.regiml.model.User;
 import com.example.regiml.service.UserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
@@ -24,18 +25,18 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public UserFull get(@PathVariable UUID id) {
+    public User get(@PathVariable UUID id) {
         return users.get(id.toString());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserFull create(@Valid @RequestBody UserCreate data) {
+    public User create(@Valid @RequestBody UserCreate data) {
         return users.create(data);
     }
 
     @PatchMapping("/{id}")
-    public UserFull update(@PathVariable UUID id, @RequestBody ObjectNode patch) {
+    public User update(@PathVariable UUID id, @RequestBody ObjectNode patch) {
         return users.update(id.toString(), patch);
     }
 

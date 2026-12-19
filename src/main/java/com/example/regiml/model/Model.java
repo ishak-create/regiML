@@ -2,6 +2,8 @@ package com.example.regiml.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -29,11 +31,13 @@ public class Model {
     private int downloads = 0;
 
     @ElementCollection
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Set<String> tags = new HashSet<>();
 
     private LocalDateTime publishDate;
 
     @ManyToOne
+    @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(nullable = false)
     private User owner;
 
