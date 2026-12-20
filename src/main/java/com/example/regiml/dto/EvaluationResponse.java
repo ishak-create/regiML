@@ -6,7 +6,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/** Schéma "Evaluation" du sujet. */
 @Data
 @Builder
 public class EvaluationResponse {
